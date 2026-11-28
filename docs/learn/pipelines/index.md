@@ -84,6 +84,25 @@ incompatibility then you will see a `PipelineConnectionError`. An example of thi
     --8<-- "docs_src/learn/pipelines/index/pipeline_connect_mismatch_spark_stdout.log"
     ```
 
+??? question "Why won’t these steps connect if their columns match?"
+
+    Suppose the reader and writer each define a model for the same order columns:
+
+    ``` python
+    class Order(JoineryModel):
+        order_id: Column[int]
+        total: Column[float]
+
+    class WriterOrder(JoineryModel):
+        order_id: Column[int]
+        total: Column[float]
+    ```
+
+    If the reader returns `Strict(Order)` and the writer expects `Strict(WriterOrder)`,
+    `connect()` raises `PipelineConnectionError`. The columns match, but the contracts use
+    different model classes. Import `Order` in the writer and change its input contract
+    to `Strict(Order)` so both steps use the same class.
+
 The pipeline will also fail to run if you have left a transformation 'dangling', meaning that it
 is missing a connection for one of it's upstream dependencies:
 
