@@ -8,12 +8,10 @@ a pipeline can skip during a run.
 
 ## Defining a pipeline
 
-To define a pipeline first create all your transformations and input/output schemas. Then create
-your pipeline class and add each transformation as a `Step`. A `Step` represents a single
-instance of that transformation within the pipeline. This distinction allows you to reuse the same
-transformation multiple times within the same pipeline. Once the transformations have been added
-you must connect them together using the `connect` method. This method will verify that the
-transformations are compatible and can be connected together:
+Once you've defined your transformations and their input and output schemas, create a pipeline
+with `Pipeline()`. Call `add_step()` for each transformation. Use the returned steps in
+`connect(upstream, downstream)` to pass the output of one step to the next. The pipeline checks
+that their contracts are compatible when you connect them. Call `run()` to execute the pipeline.
 
 === "Polars"
 
@@ -38,6 +36,13 @@ transformations are compatible and can be connected together:
     ``` text
     --8<-- "docs_src/learn/pipelines/index/pipeline_connect_happy_spark_stdout.log"
     ```
+
+??? Info "Reusing a transformation"
+
+    Each step needs a unique name within the pipeline. By default, `add_step()` uses the
+    function name. To use the same transformation again, add another step and give it a
+    different name, for example `second_read = order_metrics.add_step(read_data, name="second_read")`.
+    You can then connect each step separately.
 
 ??? Info "Connecting steps"
 
