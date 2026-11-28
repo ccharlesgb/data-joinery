@@ -6,6 +6,7 @@ from pyspark.testing import assertDataFrameEqual
 from data_joinery import Column, JoineryModel, Schema, Strict, transform
 
 
+# customers.py
 class Customer(JoineryModel):
     customer_id: Column[str]
     name: Column[str]
@@ -19,6 +20,7 @@ def filter_active_customers(
     return customers.filter(customers[Customer.is_active])
 
 
+# tests/test_customers.py
 def test_filter_active_customers():
     spark = SparkSession.builder.getOrCreate()
     customer_schema = Schema(Customer)
