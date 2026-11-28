@@ -1,7 +1,6 @@
 # Overriding types
 
-Types can be overridden for a specific backend by annotating the fields in your models. If you need to
-override the default type for multiple backends you can just annotate more than once. Take this
+Types can be overridden for a specific backend by annotating the fields in your models. Take this
 example schema where we override the default types for a python `int`. Only if the annotation is present
 for the backend does the type get overridden. The tabs show backend-specific overrides for the same Python field types:
 
@@ -29,6 +28,19 @@ for the backend does the type get overridden. The tabs show backend-specific ove
     --8<-- "docs_src/learn/schemas/overriding_types/annotated_example_intro_spark_stdout.log"
     ```
 
+To override a field's type for both backends, put both backend types after the Python type in
+the same `Annotated` declaration. Here `points` uses `Int16` in Polars and `ShortType()` in PySpark.
+
+``` python
+--8<-- "docs_src/learn/schemas/overriding_types/multiple_backend_overrides.py"
+```
+
+:fontawesome-solid-code: Outputs:
+
+``` text
+--8<-- "docs_src/learn/schemas/overriding_types/multiple_backend_overrides_stdout.log"
+```
+
 ## Reusing annotations
 
 If in your pipeline you often find yourself overriding the Data Joinery defaults then you can
@@ -46,8 +58,6 @@ This example uses the same alias for two fields, so both use Polars `Int16`:
 ``` python
 --8<-- "docs_src/learn/schemas/overriding_types/reusing_annotations_stdout.log"
 ```
-
-An alias can include overrides for multiple backends, just like an inline annotation.
 
 ## Backend specific type behaviour
 

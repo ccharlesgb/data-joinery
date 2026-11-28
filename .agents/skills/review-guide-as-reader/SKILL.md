@@ -16,11 +16,13 @@ Show collapsed admonitions by title only, where they appear on the page. If the 
 Give the reviewer these instructions along with the task and page:
 
 > Work only from the supplied guide. Leave the workspace and external tools closed. If you'd follow a guide link or open a collapsed note, ask me for it and say what you're looking for. Show what you would do for the task and what result you expect. Point to the words or example that led you there. If you had to guess, identify the decision and explain what you understood at that point.
+>
+> Even if you complete the task, flag any example you would have looked for under a different heading, or that makes an unrelated concept seem necessary. Name the example, say what you expected the section to teach, and explain where you would have looked or what you thought you had to do.
 
 If the reader requests a linked page or a collapsed note, supply its reader-visible contents without coaching. The parent handles all file access. A fresh conversation clears inherited discussion; it does not restrict filesystem permissions.
 
 ## Use what the reader did
 
-Compare the attempted task with the behavior you verified as the author. Trace a wrong step or unsupported guess back to the passage that prompted it. Fix the smallest thing that helps the reader proceed. This might mean removing a sentence that only makes sense to someone who saw the development discussion. Leave prose alone when the reader succeeds and their reasoning is grounded in the guide.
+Compare the attempted task with the behavior you verified as the author. Trace a wrong step or unsupported guess back to the passage that prompted it. Fix the smallest thing that helps the reader proceed. This might mean removing a sentence that only makes sense to someone who saw the development discussion. Leave prose alone when the reader succeeds, their reasoning is grounded in the guide, and they identify no problem with the example’s placement or focus.
 
 After a substantive correction, give the same task and revised page to a new reader with no history. Finish when the reader can take the intended step and explain it from the guide. If a needed prerequisite or product decision is outside the scope of the edit, report the specific gap.
