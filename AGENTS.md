@@ -21,6 +21,9 @@
 
 ## Documentation
 
+- When a change affects what a user-guide page teaches, use the
+  [review-guide-as-reader skill](.agents/skills/review-guide-as-reader/SKILL.md)
+  to have a fresh sub-agent attempt the reader's task using only the guide.
 - Public module-level functions, class methods, and classes must have Google-style docstrings.
 - Documentation is generated using `zensical`
 - The just command to build docs is `just docs-build`
@@ -73,6 +76,10 @@ begin with `test_` and the documentation script will run it with pytest.
 - During review, try removing each aside. If readers can still follow the
   example and apply the lesson correctly, leave it out. Link to an existing
   explanation when readers are likely to need it.
+- Keep the main steps and any prerequisites or warnings readers need to follow
+  them visible. If guidance helps with a particular variation, consider a
+  collapsed admonition immediately after the example it qualifies. Give it a
+  title readers can recognize from their task, such as "Reusing a transformation".
 
 ## Skills
 
